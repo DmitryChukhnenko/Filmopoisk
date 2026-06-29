@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cinema Mood AI chatbot for movie recommendations">
+    <title>Кинокритик AI</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="app-shell" aria-label="Cinema Mood AI chat">
+        <section class="chat-panel">
+            <header class="chat-header">
+                <div>
+                    <p class="eyebrow">Cinema Mood AI</p>
+                    <h1>🎬 Кинокритик AI</h1>
+                </div>
+                <span class="status-pill" aria-label="AI is online">
+                    <span class="status-dot"></span>
+                    online
+                </span>
+            </header>
+
+            <div id="chat-box" class="chat-box" aria-live="polite">
+                <article class="message ai-message">
+                    <div class="message-avatar">AI</div>
+                    <div class="message-content">
+                        <p>
+                            Привет! Расскажи, какое у тебя настроение, а я подберу
+                            фильмы с точным вайбом и коротко объясню, почему они подходят.
+                        </p>
+                    </div>
+                </article>
+            </div>
+
+            <form id="chat-form" class="chat-form" autocomplete="off">
+                <label class="visually-hidden" for="message-input">
+                    Сообщение для кинокритика
+                </label>
+                <input
+                    id="message-input"
+                    name="message"
+                    type="text"
+                    placeholder="Например: хочу уютный фильм на вечер..."
+                    maxlength="1000"
+                    required
+                >
+                <button id="send-button" type="submit">Send</button>
+            </form>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
